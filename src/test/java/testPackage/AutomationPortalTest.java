@@ -13,9 +13,8 @@ public class AutomationPortalTest extends BaseTest{
 	public void radioButtonTest() throws Exception {
 		WebDriver driver = getWebDriver();
 		goToWebsite(driver, "AutomationURL");
-		driver.findElement(By.cssSelector("input[value='rao1']")).click();
-	//	driver.findElement(By.cssSelector("input[value='radio1']")).click();
-		//takeScreenshot(driver);
+		//driver.findElement(By.cssSelector("input[value='rao1']")).click();
+    	driver.findElement(By.cssSelector("input[value='radio1']")).click();
 		driver.quit();
 	}
 	
