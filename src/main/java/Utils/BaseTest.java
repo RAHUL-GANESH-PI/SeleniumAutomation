@@ -20,14 +20,14 @@ public class BaseTest {
 	public WebDriverWait wait;
 	Properties prop = new Properties();
 
-	public String takeScreenshot(String testcaseName,WebDriver driver) throws IOException {
-		File src = ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
-		FileUtils.copyFile(src, new File(System.getProperty("user.dir")+"//reports//ScreenShots/" +
-		testcaseName + ".png"));
-		return System.getProperty("user.dir")+"//reports//ScreenShots/" +
-				testcaseName + ".png";
-		
+	public String takeScreenshot(String testcaseName, WebDriver driver) throws IOException {
+		File src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+		FileUtils.copyFile(src,
+				new File(System.getProperty("user.dir") + "//reports//ScreenShots/" + testcaseName + ".png"));
+		return System.getProperty("user.dir") + "//reports//ScreenShots/" + testcaseName + ".png";
+
 	}
+
 	public ChromeOptions getChromeOptions() {
 		ChromeOptions chromeOptions = new ChromeOptions();
 		chromeOptions.addArguments("headless");
@@ -66,35 +66,35 @@ public class BaseTest {
 		}
 	}
 
-	public void goToWebsite(WebDriver driver,String URL) throws IOException {
+	public void goToWebsite(WebDriver driver, String URL) throws IOException {
 		Properties prop = loadGlobalProperties();
-		if(URL.equalsIgnoreCase("Website"))
-		driver.get(prop.getProperty("Website"));
-		else if(URL.equalsIgnoreCase("AutomationURL"))
-		driver.get(prop.getProperty("AutomationURL"));
+		if (URL.equalsIgnoreCase("Website"))
+			driver.get(prop.getProperty("Website"));
+		else if (URL.equalsIgnoreCase("AutomationURL"))
+			driver.get(prop.getProperty("AutomationURL"));
 	}
-	
+
 	public String getPassword() throws IOException {
-		String password = System.getenv("TEST_PASSWORD"); //used when running in GIT CI
+		String password = System.getenv("TEST_PASSWORD"); // used when running in GIT CI
 		if (password == null) {
-		    password = loadGlobalProperties().getProperty("Password");   // used when running locally in Eclipse
+			password = loadGlobalProperties().getProperty("Password"); // used when running locally in Eclipse
 		}
 		return password;
 	}
-	
+
 	public String getUserName() throws IOException {
-		String userName = System.getenv("TEST_USERNAME"); //used when running in GIT CI
+		String userName = System.getenv("TEST_USERNAME"); // used when running in GIT CI
 		if (userName == null) {
-			userName = loadGlobalProperties().getProperty("UserName");   // used when running locally in Eclipse
+			userName = loadGlobalProperties().getProperty("UserName"); // used when running locally in Eclipse
 		}
 		return userName;
 	}
-	
+
 	public String getPurchaseItem() throws IOException {
 		Properties prop = loadGlobalProperties();
 		return prop.getProperty("PurchaseItemName");
 	}
-	
+
 	public String getProductDetailURL() throws IOException {
 		Properties prop = loadGlobalProperties();
 		return prop.getProperty("ProductDetailURL");

@@ -25,7 +25,7 @@ public class shoppingPageTest extends BaseTest {
 	@Test
 	public void goCartAndBackVerification() throws IOException {
 		WebDriver driver = getWebDriver();
-		goToWebsite(driver,"Website");
+		goToWebsite(driver, "Website");
 		loginPage loginPage = new loginPage(driver);
 		shoppingPage shoppingPage = loginPage.login(getUserName(), getPassword());
 		shoppingPage.clickCartButton(driver);
@@ -37,12 +37,13 @@ public class shoppingPageTest extends BaseTest {
 	@Test
 	public void addToCart() throws IOException {
 		WebDriver driver = getWebDriver();
-		goToWebsite(driver,"Website");
+		goToWebsite(driver, "Website");
 		loginPage loginPage = new loginPage(driver);
 		shoppingPage shoppingPage = loginPage.login(getUserName(), getPassword());
 		List<WebElement> cartItems = shoppingPage.getAllShoppingListItems(driver);
 		shoppingPage.selectingPurchaseItem(getPurchaseItem());
-		assertEquals(shoppingPage.getProductDetailsTitle(getProductDetailURL()).toLowerCase(), getPurchaseItem().toLowerCase());
+		assertEquals(shoppingPage.getProductDetailsTitle(getProductDetailURL()).toLowerCase(),
+				getPurchaseItem().toLowerCase());
 		driver.quit();
 	}
 
