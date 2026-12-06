@@ -14,7 +14,6 @@ public class ExtentReporterNG {
 		ExtentReports extent = new ExtentReports();
 		extent.attachReporter(reporter);
 		extent.setSystemInfo("Tester","Rahul Ganesh");
-		extent.createTest(path);
 		
 		return extent;
 		

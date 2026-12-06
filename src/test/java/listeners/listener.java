@@ -34,7 +34,7 @@ public class listener extends BaseTest implements ITestListener {
 		try {
 			driver = (WebDriver) result.getTestClass().getRealClass().getField("driver").get(result.getInstance());
 			String filePath = takeScreenshot(result.getMethod().getMethodName(), driver);
-			test.addScreenCaptureFromPath(filePath, result.getMethod().getMethodName());
+			extentTest.get().addScreenCaptureFromPath(filePath, result.getMethod().getMethodName());
 			driver.quit();
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -43,7 +43,14 @@ public class listener extends BaseTest implements ITestListener {
 
 	@Override
 	public void onTestSkipped(ITestResult result) {
-
+		 extentTest.get().skip("Attempt failed, retrying: " + result.getThrowable()); //if this line is not there, then retried testcase will be shown as passed in report
+		 try {
+			WebDriver driver1 = (WebDriver) result.getTestClass().getRealClass().getField("driver").get(result.getInstance());
+			if(driver1!=null)
+				driver1.quit();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 
 	@Override
