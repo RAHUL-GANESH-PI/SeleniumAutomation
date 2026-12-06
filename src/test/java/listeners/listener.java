@@ -11,16 +11,16 @@ import com.aventstack.extentreports.ExtentTest;
 import Utils.BaseTest;
 import properties.ExtentReporterNG;
 
-public class listener extends BaseTest implements ITestListener{
+public class listener extends BaseTest implements ITestListener {
 	ExtentTest test;
 	ExtentReports extent = ExtentReporterNG.getReportObject();
 	WebDriver driver;
-	ThreadLocal<ExtentTest> extentTest = new ThreadLocal<ExtentTest>(); //To make reports Thread Safe
-	
+	ThreadLocal<ExtentTest> extentTest = new ThreadLocal<ExtentTest>(); // To make reports Thread Safe
+
 	@Override
 	public void onTestStart(ITestResult result) {
-	test = extent.createTest(result.getMethod().getMethodName());
-	extentTest.set(test); //Unique thread ID is created here
+		test = extent.createTest(result.getMethod().getMethodName());
+		extentTest.set(test); // Unique thread ID is created here
 	}
 
 	@Override
@@ -33,8 +33,8 @@ public class listener extends BaseTest implements ITestListener{
 		extentTest.get().fail(result.getThrowable());
 		try {
 			driver = (WebDriver) result.getTestClass().getRealClass().getField("driver").get(result.getInstance());
-			String filePath = takeScreenshot(result.getMethod().getMethodName(),driver);
-			test.addScreenCaptureFromPath(filePath,result.getMethod().getMethodName());
+			String filePath = takeScreenshot(result.getMethod().getMethodName(), driver);
+			test.addScreenCaptureFromPath(filePath, result.getMethod().getMethodName());
 			driver.quit();
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -43,27 +43,27 @@ public class listener extends BaseTest implements ITestListener{
 
 	@Override
 	public void onTestSkipped(ITestResult result) {
-		
+
 	}
 
 	@Override
 	public void onTestFailedButWithinSuccessPercentage(ITestResult result) {
-		
+
 	}
 
 	@Override
 	public void onTestFailedWithTimeout(ITestResult result) {
-		
+
 	}
 
 	@Override
 	public void onStart(ITestContext context) {
-		
+
 	}
 
 	@Override
 	public void onFinish(ITestContext context) {
-		 extent.flush();  
+		extent.flush();
 	}
 
 }

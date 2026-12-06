@@ -10,12 +10,12 @@ import Utils.BaseTest;
 import pageObjects.loginPage;
 import pageObjects.shoppingPage;
 
-public class loginPageTest extends BaseTest{
+public class loginPageTest extends BaseTest {
 
 	@Test
 	public void launchBrowser() throws IOException {
 		WebDriver driver = getWebDriver();
-		goToWebsite(driver,"Website");
+		goToWebsite(driver, "Website");
 		loginPage loginPage = new loginPage(driver);
 		shoppingPage object = loginPage.login(getUserName(), getPassword());
 		loginPage.waitForTitle();
@@ -24,10 +24,10 @@ public class loginPageTest extends BaseTest{
 	}
 
 	@Test
-	public void forgotpswrd() throws IOException{
+	public void forgotpswrd() throws IOException {
 		WebDriver driver = getWebDriver();
 		loginPage loginPage = new loginPage(driver);
-		goToWebsite(driver,"Website");
+		goToWebsite(driver, "Website");
 		loginPage.forgotpwrd(getUserName(), getPassword(), getPassword());
 		loginPage.waitforElements();
 		shoppingPage object = loginPage.login(getUserName(), getPassword());
