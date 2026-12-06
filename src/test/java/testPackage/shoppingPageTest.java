@@ -14,11 +14,11 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
-import Utils.base;
+import Utils.BaseTest;
 import pageObjects.loginPage;
 import pageObjects.shoppingPage;
 
-public class shoppingPageTest extends base {
+public class shoppingPageTest extends BaseTest {
 
 	ChromeOptions options = new ChromeOptions();
 

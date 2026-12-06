@@ -7,9 +7,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
-import Utils.waitBase;
+import Utils.WaitBase;
 
-public class shoppingPage extends waitBase {
+public class shoppingPage extends WaitBase {
 
 	WebDriver driver;
 

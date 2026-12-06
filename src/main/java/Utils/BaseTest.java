@@ -15,14 +15,17 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class base {
-	WebDriver driver;
-	WebDriverWait wait;
+public class BaseTest {
+	public WebDriver driver;
+	public WebDriverWait wait;
 	Properties prop = new Properties();
 
-	public void takeScreenshot(WebDriver driver) throws IOException {
+	public String takeScreenshot(String testcaseName,WebDriver driver) throws IOException {
 		File src = ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
-		FileUtils.copyFile(src, new File("C://Users//rahul//Downloads//SeleniumAutomation//ScreenShots/screenshot.png"));
+		FileUtils.copyFile(src, new File(System.getProperty("user.dir")+"//reports//ScreenShots/" +
+		testcaseName + ".png"));
+		return System.getProperty("user.dir")+"//reports//ScreenShots/" +
+				testcaseName + ".png";
 		
 	}
 	public ChromeOptions getChromeOptions() {
