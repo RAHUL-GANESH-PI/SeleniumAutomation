@@ -5,9 +5,9 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
-import Utils.waitBase;
+import Utils.WaitBase;
 
-public class loginPage extends waitBase{
+public class loginPage extends WaitBase{
 	
 	public loginPage(WebDriver driver) {
 		super(driver);

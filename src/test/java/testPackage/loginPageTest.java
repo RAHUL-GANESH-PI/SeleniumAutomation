@@ -6,11 +6,11 @@ import java.io.IOException;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.Test;
 
-import Utils.base;
+import Utils.BaseTest;
 import pageObjects.loginPage;
 import pageObjects.shoppingPage;
 
-public class loginPageTest extends base{
+public class loginPageTest extends BaseTest{
 
 	@Test
 	public void launchBrowser() throws IOException {
