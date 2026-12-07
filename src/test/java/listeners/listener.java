@@ -8,8 +8,8 @@ import org.testng.ITestResult;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 
-import Utils.BaseTest;
 import properties.ExtentReporterNG;
+import testPackage.BaseTest;
 
 public class listener extends BaseTest implements ITestListener {
 	ExtentTest test;

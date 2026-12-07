@@ -1,10 +1,11 @@
 package testPackage;
 
+import java.util.ArrayList;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.Test;
 
-import Utils.BaseTest;
 import listeners.Retry;
 
 public class AutomationPortalTest extends BaseTest {
@@ -17,5 +18,4 @@ public class AutomationPortalTest extends BaseTest {
 		driver.findElement(By.cssSelector("input[value='radio1']")).click();
 		driver.quit();
 	}
-
 }
