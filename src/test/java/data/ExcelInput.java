@@ -1,7 +1,7 @@
 package data;
 
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Iterator;
 
@@ -17,7 +17,7 @@ public class ExcelInput {
 	public ArrayList<String> getData(String testcaseName) throws IOException {
 
 		ArrayList<String> a = new ArrayList<String>();
-		FileInputStream fis = new FileInputStream("C:\\Users\\rahul\\OneDrive\\Documents\\Testcase.xlsx");
+		InputStream fis = getClass().getClassLoader().getResourceAsStream("Testcase.xlsx");
 		XSSFWorkbook workbook = new XSSFWorkbook(fis);
 
 		int sheets = workbook.getNumberOfSheets();
