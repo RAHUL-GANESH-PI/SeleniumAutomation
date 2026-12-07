@@ -1,8 +1,9 @@
-package Utils;
+package testPackage;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Properties;
 
 import org.apache.commons.io.FileUtils;
@@ -14,6 +15,9 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.DataProvider;
+
+import data.ExcelInput;
 
 public class BaseTest {
 	public WebDriver driver;
@@ -98,5 +102,15 @@ public class BaseTest {
 	public String getProductDetailURL() throws IOException {
 		Properties prop = loadGlobalProperties();
 		return prop.getProperty("ProductDetailURL");
+	}
+	
+	public ArrayList<String> getExcelData(String fieldName) throws IOException {
+		ExcelInput xlsx = new ExcelInput();
+		return xlsx.getData(fieldName);
+		
+	}
+	@DataProvider
+	public ArrayList<String> getJsonData() {
+		return null;
 	}
 }
