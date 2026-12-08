@@ -31,7 +31,7 @@ public class loginPage extends WaitBase{
 	@FindBy(css="input[id='userPassword']")
 	WebElement frgtPswrdNwPswrd;
 	
-	@FindBy(css="input[id='confirmPassword")
+	@FindBy(css="input[id='confirmPassword']")
 	WebElement frgtPswrdconfirmPswrd;
 	
 	@FindBy(css="button.btn-block")

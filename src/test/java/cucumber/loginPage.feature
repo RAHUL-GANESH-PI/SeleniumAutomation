@@ -8,3 +8,13 @@ Feature: Automating Login Page
  Examples:
   | userName                  | password |      Title |
   | rahulganesh6945@gmail.com | newP@ssword1 | Let's Shop |
+
+   Scenario Outline: Reset password and login
+     Given launch browser
+     When reset password for "<userName>" to "<password>"
+     And login with the configured credentials
+     Then Check the title of the page is "<Title>"
+
+     Examples:
+       | userName                  | password      | Title      |
+       | rahulganesh6945@gmail.com | newP@ssword1 | Let's Shop |
