@@ -60,6 +60,7 @@ public class loginPage extends WaitBase{
 	}
 	
 	public void waitForTitle() {
-	wait.until(ExpectedConditions.titleContains("Let's Shop"));
+	//wait.until(ExpectedConditions.titleContains("Let's Shop"));
+	wait.until(ExpectedConditions.urlContains("/dashboard"));
 	}
 }

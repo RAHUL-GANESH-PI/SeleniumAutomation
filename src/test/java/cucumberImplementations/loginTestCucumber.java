@@ -43,6 +43,6 @@ public class loginTestCucumber extends BaseTest {
 	
 	@Then("Check the title of the page is {string}")
 	public void check_The_Title_Of_The_Page(String title) {
-		assertEquals(driver.getTitle(), title);
+		assertEquals(CucumberHooks.getDriver().getTitle(), title);
 	}
 }

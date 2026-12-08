@@ -51,12 +51,21 @@ public class shoppingPage extends WaitBase {
 	}
 
 	public void selectingPurchaseItem(String purchaseItemName) {
-		for(int i=0;i<itemsName.size();i++) {
-			if(itemsName.get(i).getText().equalsIgnoreCase(purchaseItemName)) {
-				itemsViewBtns.get(i).click();
-				break;
-			}
-		}
+//		for(int i=0;i<itemsName.size();i++) {
+//			if(itemsName.get(i).getText().equalsIgnoreCase(purchaseItemName)) {
+//				itemsViewBtns.get(i).click();
+//				break;
+//			}
+//		}
+		wait.until(ExpectedConditions.visibilityOfAllElements(shoppingList));
+	    wait.until(d -> !itemsName.isEmpty());
+	    for (int i = 0; i < itemsName.size(); i++) {
+	        if (itemsName.get(i).getText().trim().equalsIgnoreCase(purchaseItemName.trim())) {
+	            itemsViewBtns.get(i).click();
+	            return;
+	        }
+	    }
+	    throw new IllegalStateException("Item not found: " + purchaseItemName);
 	}
 		
 	public String getProductDetailsTitle(String getProductDetailURL) {
