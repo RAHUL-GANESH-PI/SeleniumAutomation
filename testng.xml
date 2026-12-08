@@ -1,28 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite parallel="tests" name="Suite">
-	<listeners>
-		<listener class-name="listeners.listener" />
-	</listeners>
+  <listeners>
+    <listener class-name="listeners.listener" />
+  </listeners>
 
-	<test thread-count="5" name="Test">
-		<classes>
-			<class name="testPackage.shoppingPageTest" />
-		</classes>
-	</test> <!--
+  <test thread-count="5" name="Test">
+    <classes>
+      <class name="testPackage.shoppingPageTest" />
+    </classes>
+  </test> <!--
 	Test -->
 
-	<test thread-count="5" name="loginPageTest">
-		<classes>
-			<class name="testPackage.loginPageTest" />
-		</classes>
-	</test> <!--
+  <test thread-count="5" name="loginPageTest">
+    <classes>
+      <class name="testPackage.loginPageTest" />
+    </classes>
+  </test> <!--
 	Test -->
-	<test thread-count="5" name="AutomationPortalTest">
-		<classes>
-			<class name="testPackage.AutomationPortalTest" />
-		</classes>
-	</test> <!--
+  <test thread-count="5" name="AutomationPortalTest">
+    <classes>
+      <class name="testPackage.AutomationPortalTest" />
+    </classes>
+  </test> <!--
 	Test -->
+  <test thread-count="5" name="CucumberLoginTest">
+    <classes>
+      <class name="cucumberImplementations.loginTestCucumberRunner" />
+    </classes>
+  </test>
 </suite> <!--
 Suite -->
